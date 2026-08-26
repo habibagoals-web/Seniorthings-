@@ -1,104 +1,130 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Senior Things - إدارة مشروع التخرج</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Senior Things</title>
+    <style>
+        :root {
+            --bg-color: #fdf6f9;
+            --card-bg: #ffffff;
+            --primary-pink: #d96b93;
+            --accent-purple: #8b4f73;
+            --text-color: #5a3d4d;
+            --border-color: #f2d1e0;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 25px;
+            background-color: var(--card-bg);
+            border-bottom: 2px solid var(--border-color);
+            box-shadow: 0 2px 8px rgba(217, 107, 147, 0.08);
+        }
+
+        .logo-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--accent-purple);
+            letter-spacing: 0.5px;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #f39db8, var(--primary-pink));
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 3px 6px rgba(217, 107, 147, 0.2);
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 24px;
+            padding: 30px 20px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(139, 79, 115, 0.08);
+        }
+
+        .card h1 {
+            color: var(--accent-purple);
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #7a5a6b;
+            margin-bottom: 25px;
+        }
+
+        .visitor-box {
+            background-color: #faf0f4;
+            border-radius: 16px;
+            padding: 15px;
+            border: 1px dashed var(--primary-pink);
+        }
+
+        .visitor-box span {
+            display: block;
+            font-size: 13px;
+            color: var(--accent-purple);
+            margin-bottom: 5px;
+        }
+
+        .visitor-count {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary-pink);
+        }
+    </style>
 </head>
-<body class="bg-slate-900 text-white min-h-screen flex flex-col justify-between font-sans">
-    
-    <!-- رأس الصفحة -->
-    <header class="bg-slate-800 border-b border-slate-700 py-4 shadow-md sticky top-0 z-50">
-        <div class="container mx-auto px-4 flex justify-between items-center">
-            <h1 class="text-xl font-bold text-teal-400">Senior Things</h1>
-            <span class="text-xs bg-teal-900 text-teal-300 px-3 py-1 rounded-full border border-teal-700">نظم معلومات إدارية</span>
-        </div>
+<body>
+
+    <header>
+        <div class="logo-title">Senior Things</div>
+        <button class="nav-btn">مرحلة التخرج</button>
     </header>
 
-    <!-- المحتوى الرئيسي -->
-    <main class="container mx-auto px-4 py-6 flex-grow space-y-6">
-        
-        <!-- بطاقة الترحيب -->
-        <section class="bg-slate-800 p-6 rounded-2xl border border-slate-700 shadow-xl text-center">
-            <h2 class="text-2xl font-bold mb-2 text-white">منصة إدارة مشروع التخرج</h2>
-            <p class="text-slate-300 text-sm leading-relaxed mb-4">تنظيم مهام الفريق، تتبع مراحل التطوير، وإدارة الأدوار بسهولة لضمان تسليم المشروع في موعده.</p>
-            <div class="inline-block bg-slate-900 px-4 py-2 rounded-xl border border-slate-800">
-                <span class="text-xs text-slate-400 block">إجمالي زوار المنصة:</span>
-                <span id="visitorCount" class="text-2xl font-extrabold text-teal-400">143</span>
+    <main>
+        <div class="card">
+            <h1>أهلاً بكِ في مشروع التخرج</h1>
+            <p>هذا الموقع مخصص لمساعدتك في تنظيم وترتيب خطوات المشروع الخاص بك بكفاءة وسهولة.</p>
+            
+            <div class="visitor-box">
+                <span>عدد زوار الموقع:</span>
+                <div class="visitor-count">153</div>
             </div>
-        </section>
-
-        <!-- قسم أعضاء الفريق -->
-        <section class="bg-slate-800 p-5 rounded-2xl border border-slate-700 shadow-xl">
-            <h3 class="text-lg font-bold text-teal-400 mb-3 flex items-center gap-2">
-                👥 فريق العمل
-            </h3>
-            <div class="grid grid-cols-2 gap-3 text-sm">
-                <div class="bg-slate-900 p-3 rounded-xl border border-slate-800 flex flex-col">
-                    <span class="font-semibold text-white">حبيبة</span>
-                    <span class="text-xs text-slate-400">UI/UX & الإدارة</span>
-                </div>
-                <div class="bg-slate-900 p-3 rounded-xl border border-slate-800 flex flex-col">
-                    <span class="font-semibold text-white">رناد</span>
-                    <span class="text-xs text-slate-400">تطوير وتحليل</span>
-                </div>
-                <div class="bg-slate-900 p-3 rounded-xl border border-slate-800 flex flex-col">
-                    <span class="font-semibold text-white">أروى</span>
-                    <span class="text-xs text-slate-400">تصميم وتوثيق</span>
-                </div>
-                <div class="bg-slate-900 p-3 rounded-xl border border-slate-800 flex flex-col">
-                    <span class="font-semibold text-white">محمد & عبده</span>
-                    <span class="text-xs text-slate-400">البرمجة والتقنية</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- قسم مهام المشروع والخدمات -->
-        <section class="bg-slate-800 p-5 rounded-2xl border border-slate-700 shadow-xl">
-            <h3 class="text-lg font-bold text-teal-400 mb-3 flex items-center gap-2">
-                📋 الخدمات والمهام
-            </h3>
-            <ul class="space-y-3 text-sm text-slate-300">
-                <li class="bg-slate-900 p-3 rounded-xl border border-slate-800 flex justify-between items-center">
-                    <div>
-                        <span class="block font-medium text-white">الاستشارات السريعة</span>
-                        <span class="text-xs text-teal-400">50 ج.م</span>
-                    </div>
-                    <span class="text-xs bg-emerald-950 text-emerald-300 px-2 py-1 rounded border border-emerald-800">متاحة</span>
-                </li>
-                <li class="bg-slate-900 p-3 rounded-xl border border-slate-800 flex justify-between items-center">
-                    <div>
-                        <span class="block font-medium text-white">مراجعة واجهات المستخدم</span>
-                        <span class="text-xs text-teal-400">100 ج.م</span>
-                    </div>
-                    <span class="text-xs bg-amber-950 text-amber-300 px-2 py-1 rounded border border-amber-800">قيد التنفيذ</span>
-                </li>
-                <li class="bg-slate-900 p-3 rounded-xl border border-slate-800 flex justify-between items-center">
-                    <div>
-                        <span class="block font-medium text-white">تطوير المشروع بالكامل</span>
-                        <span class="text-xs text-teal-400">300 ج.م</span>
-                    </div>
-                    <span class="text-xs bg-blue-950 text-blue-300 px-2 py-1 rounded border border-blue-800">حسب الطلب</span>
-                </li>
-            </ul>
-        </section>
-
+        </div>
     </main>
 
-    <!-- تذييل الصفحة -->
-    <footer class="bg-slate-950 text-slate-400 py-4 border-t border-slate-800 text-center text-xs">
-        <p>جميع الحقوق محفوظة &copy; 2026 - Senior Things</p>
-    </footer>
-
-    <!-- سكربت الزوار -->
-    <script>
-        let currentCount = localStorage.getItem('site_visitors') || 143;
-        currentCount = parseInt(currentCount) + 1;
-        localStorage.setItem('site_visitors', currentCount);
-        document.getElementById('visitorCount').innerText = currentCount;
-    </script>
 </body>
 </html>
-
